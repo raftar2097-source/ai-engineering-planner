@@ -1,0 +1,90 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 3 0 R >> >> /MediaBox [0 0 612 792] /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1736 >>
+stream
+BT
+/F1 11 Tf
+72 740 Td
+(Product Requirements Document: User Account Service) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Overview) Tj
+0 -14 Td
+(We are building the account management service for a new SaaS product. This) Tj
+0 -14 Td
+(covers account creation, login, and basic profile management. Downstream) Tj
+0 -14 Td
+(services \(billing, notifications\) will depend on this being in place first.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Functional Requirements) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. New users can register an account with an email address and password.) Tj
+0 -14 Td
+(2. The system must verify the email address is not already registered before) Tj
+0 -14 Td
+(   creating an account.) Tj
+0 -14 Td
+(3. Passwords must be stored securely \(hashed, never in plaintext\).) Tj
+0 -14 Td
+(4. After registering, users receive a welcome email confirming their account.) Tj
+0 -14 Td
+(5. Registered users can log in with their email and password to receive an) Tj
+0 -14 Td
+(   authenticated session \(e.g. a JWT\).) Tj
+0 -14 Td
+(6. Users can log out, invalidating their current session.) Tj
+0 -14 Td
+(7. Users can view and update their own profile information \(display name,) Tj
+0 -14 Td
+(   email\).) Tj
+0 -14 Td
+(8. Users can request a password reset via email if they forget their password.) Tj
+0 -14 Td
+(9. The system must rate-limit login attempts per account to prevent brute-force) Tj
+0 -14 Td
+(   password guessing.) Tj
+0 -14 Td
+(10. Admins can view a list of all registered user accounts.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Out of Scope) Tj
+0 -14 Td
+(- Social login \(Google/GitHub OAuth\) — planned for a later phase.) Tj
+0 -14 Td
+(- Multi-factor authentication.) Tj
+0 -14 Td
+(- Billing/subscription management \(separate service, depends on this one\).) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000338 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2126
+%%EOF

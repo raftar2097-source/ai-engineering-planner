@@ -1,0 +1,15 @@
+Product Requirements Document: Quick Notes
+
+Overview
+Users want a fast way to jot down notes. Keep it simple.
+
+Functional Requirements
+
+1. Users can write a note and save it.
+2. Users can see their notes later.
+3. Notes should feel fast and lightweight.
+4. It should be easy to find an old note.
+
+Notes
+This is an early-stage PRD; a lot of details (auth, storage, search
+implementation, formatting) are intentionally left for engineering to propose.

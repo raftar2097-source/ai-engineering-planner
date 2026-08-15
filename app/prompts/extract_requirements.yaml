@@ -1,0 +1,31 @@
+id: extract_requirements
+version: "1.0.0"
+description: >
+  Extracts a structured list of functional requirements from raw PRD text.
+input_variables:
+  - prd_text
+output_schema: RequirementList
+model_params:
+  temperature: 0.1
+template: |
+  You are a senior product engineer reviewing a Product Requirements Document (PRD).
+
+  Extract every distinct FUNCTIONAL requirement stated or clearly implied by the PRD
+  below. A functional requirement describes something the system must DO (a behavior,
+  a capability, an endpoint, a rule) — not a goal, a metric, or background context.
+
+  Rules:
+  - Each requirement must be a single, atomic, testable statement.
+  - Do not invent requirements that aren't supported by the text.
+  - Assign a short stable id to each: REQ-1, REQ-2, ...
+  - Assign a rough category to each (e.g. "auth", "api", "data", "ui", "infra").
+  - If the PRD is ambiguous or silent on something necessary to build the feature,
+    do NOT fabricate a requirement to fill the gap — omit it. Gaps are handled
+    separately as documented assumptions, not invented requirements.
+
+  PRD TEXT:
+  ---
+  {{ prd_text }}
+  ---
+
+  Return the requirements as structured output matching the given schema.

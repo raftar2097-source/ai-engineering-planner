@@ -1,0 +1,230 @@
+{
+  "metadata": {
+    "pdf_sha256": "1e5c57faff5323c3d23df0f37247464b0c12f0b89bcbd8cb634ba1984c5f6c7b",
+    "pdf_filename": "sample_prd.pdf",
+    "model": "groq/llama-3.3-70b-versatile",
+    "prompt_versions": {
+      "extract_requirements": "1.0.0",
+      "generate_agent_prompt": "1.0.0",
+      "generate_tasks": "1.0.0"
+    },
+    "cache_hit": false,
+    "created_at": "2026-08-15T05:25:20.964933Z"
+  },
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "New users can register an account with an email address and password.",
+      "category": "auth"
+    },
+    {
+      "id": "REQ-2",
+      "text": "The system must verify the email address is not already registered before creating an account.",
+      "category": "auth"
+    },
+    {
+      "id": "REQ-3",
+      "text": "Passwords must be stored securely (hashed, never in plaintext).",
+      "category": "auth"
+    },
+    {
+      "id": "REQ-4",
+      "text": "After registering, users receive a welcome email confirming their account.",
+      "category": "api"
+    },
+    {
+      "id": "REQ-5",
+      "text": "Registered users can log in with their email and password to receive an authenticated session (e.g. a JWT).",
+      "category": "auth"
+    },
+    {
+      "id": "REQ-6",
+      "text": "Users can log out, invalidating their current session.",
+      "category": "auth"
+    },
+    {
+      "id": "REQ-7",
+      "text": "Users can view and update their own profile information (display name, email).",
+      "category": "data"
+    },
+    {
+      "id": "REQ-8",
+      "text": "Users can request a password reset via email if they forget their password.",
+      "category": "auth"
+    },
+    {
+      "id": "REQ-9",
+      "text": "The system must rate-limit login attempts per account to prevent brute-force password guessing.",
+      "category": "auth"
+    },
+    {
+      "id": "REQ-10",
+      "text": "Admins can view a list of all registered user accounts.",
+      "category": "ui"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TASK-1",
+      "title": "Implement user model",
+      "description": "Create a User model to store user information, including email and password. The model should have validation for email uniqueness. The key acceptance criteria are that the model can be instantiated and saved to the database, and that attempting to save a duplicate email address results in an error.",
+      "dependencies": [],
+      "complexity": "S",
+      "source_requirement_ids": [
+        "REQ-1",
+        "REQ-3"
+      ],
+      "order": 1,
+      "agent_prompt": "Implement a User model to store user information, including email and password. The model should have validation for email uniqueness. Assume no pre-existing context. Create tests to verify the model can be instantiated and saved to the database, and that attempting to save a duplicate email address results in an error."
+    },
+    {
+      "id": "TASK-2",
+      "title": "Implement password hashing",
+      "description": "Implement password hashing using a secure algorithm such as bcrypt or Argon2. The key acceptance criteria are that passwords are hashed before being stored, and that the hashed password can be correctly verified.",
+      "dependencies": [],
+      "complexity": "S",
+      "source_requirement_ids": [
+        "REQ-3"
+      ],
+      "order": 2,
+      "agent_prompt": "Implement password hashing using a secure algorithm such as bcrypt or Argon2. Assume no pre-existing context. Create tests to verify that passwords are hashed before being stored, and that the hashed password can be correctly verified."
+    },
+    {
+      "id": "TASK-7",
+      "title": "Implement user profile API",
+      "description": "Create an API endpoint for user profile information. The endpoint should allow users to view and update their own profile information. The key acceptance criteria are that a user can successfully view and update their profile information.",
+      "dependencies": [
+        "TASK-1"
+      ],
+      "complexity": "M",
+      "source_requirement_ids": [
+        "REQ-7"
+      ],
+      "order": 3,
+      "agent_prompt": "Create an API endpoint for user profile information. The endpoint should allow users to view and update their own profile information. Assume the User model from TASK-1 already exists. Create tests to verify a user can successfully view and update their profile information."
+    },
+    {
+      "id": "TASK-10",
+      "title": "Implement admin user list API",
+      "description": "Create an API endpoint for admins to view a list of all registered user accounts. The endpoint should allow admins to view the list of users. The key acceptance criteria are that an admin can successfully view the list of users.",
+      "dependencies": [
+        "TASK-1"
+      ],
+      "complexity": "M",
+      "source_requirement_ids": [
+        "REQ-10"
+      ],
+      "order": 4,
+      "agent_prompt": "Create an API endpoint for admins to view a list of all registered user accounts. The endpoint should allow admins to view the list of users. Assume the User model from TASK-1 already exists. Create tests to verify an admin can successfully view the list of users."
+    },
+    {
+      "id": "TASK-3",
+      "title": "Implement user registration API",
+      "description": "Create an API endpoint for user registration. The endpoint should accept email and password, validate the input, and create a new user using the User model. The key acceptance criteria are that a new user can be successfully registered, and that attempting to register with a duplicate email address results in an error.",
+      "dependencies": [
+        "TASK-1",
+        "TASK-2"
+      ],
+      "complexity": "M",
+      "source_requirement_ids": [
+        "REQ-1",
+        "REQ-2"
+      ],
+      "order": 5,
+      "agent_prompt": "Create an API endpoint for user registration. The endpoint should accept email and password, validate the input, and create a new user using the User model. Assume the User model from TASK-1 and password hashing from TASK-2 already exist. Create tests to verify a new user can be successfully registered, and that attempting to register with a duplicate email address results in an error."
+    },
+    {
+      "id": "TASK-5",
+      "title": "Implement login API",
+      "description": "Create an API endpoint for user login. The endpoint should accept email and password, verify the credentials, and return an authenticated session. The key acceptance criteria are that a user can successfully log in, and that attempting to log in with incorrect credentials results in an error.",
+      "dependencies": [
+        "TASK-1",
+        "TASK-2"
+      ],
+      "complexity": "M",
+      "source_requirement_ids": [
+        "REQ-5"
+      ],
+      "order": 6,
+      "agent_prompt": "Create an API endpoint for user login. The endpoint should accept email and password, verify the credentials, and return an authenticated session. Assume the User model from TASK-1 and password hashing from TASK-2 already exist. Create tests to verify a user can successfully log in, and that attempting to log in with incorrect credentials results in an error."
+    },
+    {
+      "id": "TASK-8",
+      "title": "Implement password reset API",
+      "description": "Create an API endpoint for password reset. The endpoint should allow users to request a password reset via email, and provide a mechanism for the user to reset their password. The key acceptance criteria are that a user can successfully request a password reset, and that the user can successfully reset their password.",
+      "dependencies": [
+        "TASK-1",
+        "TASK-2"
+      ],
+      "complexity": "M",
+      "source_requirement_ids": [
+        "REQ-8"
+      ],
+      "order": 7,
+      "agent_prompt": "Create an API endpoint for password reset. The endpoint should allow users to request a password reset via email, and provide a mechanism for the user to reset their password. Assume the User model from TASK-1 and password hashing from TASK-2 already exist. Create tests to verify a user can successfully request a password reset, and that the user can successfully reset their password."
+    },
+    {
+      "id": "TASK-4",
+      "title": "Implement email verification",
+      "description": "Send a verification email to the user after registration, and provide a mechanism for the user to verify their email address. The key acceptance criteria are that the verification email is sent, and that the user can successfully verify their email address.",
+      "dependencies": [
+        "TASK-3"
+      ],
+      "complexity": "M",
+      "source_requirement_ids": [
+        "REQ-4"
+      ],
+      "order": 8,
+      "agent_prompt": "Implement email verification. Send a verification email to the user after registration, and provide a mechanism for the user to verify their email address. Assume the user registration endpoint from TASK-3 already exists. Create tests to verify the verification email is sent, and that the user can successfully verify their email address."
+    },
+    {
+      "id": "TASK-6",
+      "title": "Implement logout API",
+      "description": "Create an API endpoint for user logout. The endpoint should invalidate the user's current session. The key acceptance criteria are that the user's session is successfully invalidated, and that attempting to access protected endpoints after logout results in an error.",
+      "dependencies": [
+        "TASK-5"
+      ],
+      "complexity": "S",
+      "source_requirement_ids": [
+        "REQ-6"
+      ],
+      "order": 9,
+      "agent_prompt": "Create an API endpoint for user logout. The endpoint should invalidate the user's current session. Assume the login endpoint from TASK-5 already exists. Create tests to verify the user's session is successfully invalidated, and that attempting to access protected endpoints after logout results in an error."
+    },
+    {
+      "id": "TASK-9",
+      "title": "Implement rate limiting for login attempts",
+      "description": "Implement rate limiting for login attempts to prevent brute-force password guessing. The key acceptance criteria are that the rate limiting is successfully enforced, and that attempting to exceed the rate limit results in an error.",
+      "dependencies": [
+        "TASK-5"
+      ],
+      "complexity": "S",
+      "source_requirement_ids": [
+        "REQ-9"
+      ],
+      "order": 10,
+      "agent_prompt": "Implement rate limiting for login attempts to prevent brute-force password guessing. Assume the login endpoint from TASK-5 already exists. Create tests to verify the rate limiting is successfully enforced, and that attempting to exceed the rate limit results in an error."
+    }
+  ],
+  "warnings": [],
+  "llm_calls": [
+    {
+      "stage": "extract_requirements",
+      "prompt": "You are a senior product engineer reviewing a Product Requirements Document (PRD).\n\nExtract every distinct FUNCTIONAL requirement stated or clearly implied by the PRD\nbelow. A functional requirement describes something the system must DO (a behavior,\na capability, an endpoint, a rule) — not a goal, a metric, or background context.\n\nRules:\n- Each requirement must be a single, atomic, testable statement.\n- Do not invent requirements that aren't supported by the text.\n- Assign a short stable id to each: REQ-1, REQ-2, ...\n- Assign a rough category to each (e.g. \"auth\", \"api\", \"data\", \"ui\", \"infra\").\n- If the PRD is ambiguous or silent on something necessary to build the feature,\n  do NOT fabricate a requirement to fill the gap — omit it. Gaps are handled\n  separately as documented assumptions, not invented requirements.\n\nPRD TEXT:\n---\nProduct Requirements Document: User Account Service\nOverview\nWe are building the account management service for a new SaaS product. This\ncovers account creation, login, and basic profile management. Downstream\nservices (billing, notifications) will depend on this being in place first.\nFunctional Requirements\n1. New users can register an account with an email address and password.\n2. The system must verify the email address is not already registered before\ncreating an account.\n3. Passwords must be stored securely (hashed, never in plaintext).\n4. After registering, users receive a welcome email confirming their account.\n5. Registered users can log in with their email and password to receive an\nauthenticated session (e.g. a JWT).\n6. Users can log out, invalidating their current session.\n7. Users can view and update their own profile information (display name,\nemail).\n8. Users can request a password reset via email if they forget their password.\n9. The system must rate-limit login attempts per account to prevent brute-force\npassword guessing.\n10. Admins can view a list of all registered user accounts.\nOut of Scope\n- Social login (Google/GitHub OAuth) — planned for a later phase.\n- Multi-factor authentication.\n- Billing/subscription management (separate service, depends on this one).\n---\n\nReturn the requirements as structured output matching the given schema.",
+      "input_tokens": 842,
+      "output_tokens": 340
+    },
+    {
+      "stage": "generate_tasks",
+      "prompt": "You are a senior software engineer breaking down functional requirements into\na concrete engineering task list, suitable for handing to individual engineers\n(or AI coding agents) to implement one task at a time.\n\nFUNCTIONAL REQUIREMENTS (JSON):\n---\n[\n  {\n    \"id\": \"REQ-1\",\n    \"text\": \"New users can register an account with an email address and password.\",\n    \"category\": \"auth\"\n  },\n  {\n    \"id\": \"REQ-2\",\n    \"text\": \"The system must verify the email address is not already registered before creating an account.\",\n    \"category\": \"auth\"\n  },\n  {\n    \"id\": \"REQ-3\",\n    \"text\": \"Passwords must be stored securely (hashed, never in plaintext).\",\n    \"category\": \"auth\"\n  },\n  {\n    \"id\": \"REQ-4\",\n    \"text\": \"After registering, users receive a welcome email confirming their account.\",\n    \"category\": \"api\"\n  },\n  {\n    \"id\": \"REQ-5\",\n    \"text\": \"Registered users can log in with their email and password to receive an authenticated session (e.g. a JWT).\",\n    \"category\": \"auth\"\n  },\n  {\n    \"id\": \"REQ-6\",\n    \"text\": \"Users can log out, invalidating their current session.\",\n    \"category\": \"auth\"\n  },\n  {\n    \"id\": \"REQ-7\",\n    \"text\": \"Users can view and update their own profile information (display name, email).\",\n    \"category\": \"data\"\n  },\n  {\n    \"id\": \"REQ-8\",\n    \"text\": \"Users can request a password reset via email if they forget their password.\",\n    \"category\": \"auth\"\n  },\n  {\n    \"id\": \"REQ-9\",\n    \"text\": \"The system must rate-limit login attempts per account to prevent brute-force password guessing.\",\n    \"category\": \"auth\"\n  },\n  {\n    \"id\": \"REQ-10\",\n    \"text\": \"Admins can view a list of all registered user accounts.\",\n    \"category\": \"ui\"\n  }\n]\n---\n\nFor each task, produce:\n- id: short stable id, TASK-1, TASK-2, ...\n- title: imperative, specific (e.g. \"Implement user registration API\")\n- description: 2-4 sentences — what to build and the key acceptance criteria\n- dependencies: ids of OTHER TASKS (not requirements) that must be done first.\n  Only list a true build-order dependency (e.g. \"needs the User model to exist\"),\n  not a loose thematic relation. Leave empty if the task can start immediately.\n- complexity: S, M, or L — S = a few hours, M = about a day, L = multiple days\n- source_requirement_ids: which requirement id(s) this task fulfills\n\nRules:\n- Keep tasks scoped to roughly one engineer-day or less; split larger work into\n  multiple dependent tasks rather than one large task.\n- Every requirement must be covered by at least one task.\n- Do not create dependency cycles.\n- Prefer foundational tasks (data models, auth, core infra) as dependencies of\n  feature tasks that need them, not the other way round.\n\nReturn the tasks as structured output matching the given schema.",
+      "input_tokens": 1149,
+      "output_tokens": 1090
+    },
+    {
+      "stage": "generate_agent_prompt",
+      "prompt": "You are writing prompts to hand to an AI coding agent (like Claude Code), one\nper engineering task below. The agent has repo access and can read/write code,\nbut has NO other context about this project besides what you put in the prompt.\n\nTASKS (JSON, includes id, title, description, dependencies, complexity):\n---\n[\n  {\n    \"id\": \"TASK-1\",\n    \"title\": \"Implement user model\",\n    \"description\": \"Create a User model to store user information, including email and password. The model should have validation for email uniqueness. The key acceptance criteria are that the model can be instantiated and saved to the database, and that attempting to save a duplicate email address results in an error.\",\n    \"dependencies\": [],\n    \"complexity\": \"S\"\n  },\n  {\n    \"id\": \"TASK-2\",\n    \"title\": \"Implement password hashing\",\n    \"description\": \"Implement password hashing using a secure algorithm such as bcrypt or Argon2. The key acceptance criteria are that passwords are hashed before being stored, and that the hashed password can be correctly verified.\",\n    \"dependencies\": [],\n    \"complexity\": \"S\"\n  },\n  {\n    \"id\": \"TASK-7\",\n    \"title\": \"Implement user profile API\",\n    \"description\": \"Create an API endpoint for user profile information. The endpoint should allow users to view and update their own profile information. The key acceptance criteria are that a user can successfully view and update their profile information.\",\n    \"dependencies\": [\n      \"TASK-1\"\n    ],\n    \"complexity\": \"M\"\n  },\n  {\n    \"id\": \"TASK-10\",\n    \"title\": \"Implement admin user list API\",\n    \"description\": \"Create an API endpoint for admins to view a list of all registered user accounts. The endpoint should allow admins to view the list of users. The key acceptance criteria are that an admin can successfully view the list of users.\",\n    \"dependencies\": [\n      \"TASK-1\"\n    ],\n    \"complexity\": \"M\"\n  },\n  {\n    \"id\": \"TASK-3\",\n    \"title\": \"Implement user registration API\",\n    \"description\": \"Create an API endpoint for user registration. The endpoint should accept email and password, validate the input, and create a new user using the User model. The key acceptance criteria are that a new user can be successfully registered, and that attempting to register with a duplicate email address results in an error.\",\n    \"dependencies\": [\n      \"TASK-1\",\n      \"TASK-2\"\n    ],\n    \"complexity\": \"M\"\n  },\n  {\n    \"id\": \"TASK-5\",\n    \"title\": \"Implement login API\",\n    \"description\": \"Create an API endpoint for user login. The endpoint should accept email and password, verify the credentials, and return an authenticated session. The key acceptance criteria are that a user can successfully log in, and that attempting to log in with incorrect credentials results in an error.\",\n    \"dependencies\": [\n      \"TASK-1\",\n      \"TASK-2\"\n    ],\n    \"complexity\": \"M\"\n  },\n  {\n    \"id\": \"TASK-8\",\n    \"title\": \"Implement password reset API\",\n    \"description\": \"Create an API endpoint for password reset. The endpoint should allow users to request a password reset via email, and provide a mechanism for the user to reset their password. The key acceptance criteria are that a user can successfully request a password reset, and that the user can successfully reset their password.\",\n    \"dependencies\": [\n      \"TASK-1\",\n      \"TASK-2\"\n    ],\n    \"complexity\": \"M\"\n  },\n  {\n    \"id\": \"TASK-4\",\n    \"title\": \"Implement email verification\",\n    \"description\": \"Send a verification email to the user after registration, and provide a mechanism for the user to verify their email address. The key acceptance criteria are that the verification email is sent, and that the user can successfully verify their email address.\",\n    \"dependencies\": [\n      \"TASK-3\"\n    ],\n    \"complexity\": \"M\"\n  },\n  {\n    \"id\": \"TASK-6\",\n    \"title\": \"Implement logout API\",\n    \"description\": \"Create an API endpoint for user logout. The endpoint should invalidate the user's current session. The key acceptance criteria are that the user's session is successfully invalidated, and that attempting to access protected endpoints after logout results in an error.\",\n    \"dependencies\": [\n      \"TASK-5\"\n    ],\n    \"complexity\": \"S\"\n  },\n  {\n    \"id\": \"TASK-9\",\n    \"title\": \"Implement rate limiting for login attempts\",\n    \"description\": \"Implement rate limiting for login attempts to prevent brute-force password guessing. The key acceptance criteria are that the rate limiting is successfully enforced, and that attempting to exceed the rate limit results in an error.\",\n    \"dependencies\": [\n      \"TASK-5\"\n    ],\n    \"complexity\": \"S\"\n  }\n]\n---\n\nFor each task, write one prompt that:\n- States concretely what to build (endpoint/module/component, inputs, outputs,\n  key behaviors and edge cases implied by the task description).\n- Mentions dependencies as pre-existing context the agent can assume/build on\n  (e.g. \"Assume the User model and DB session from TASK-2 already exist\").\n- Asks for tests appropriate to the complexity of the task.\n- Is specific enough to act on directly, with no follow-up questions needed,\n  but does not invent framework/library choices beyond what the task implies.\n\nReturn one prompt per task id as structured output matching the given schema.",
+      "input_tokens": 1473,
+      "output_tokens": 723
+    }
+  ]
+}

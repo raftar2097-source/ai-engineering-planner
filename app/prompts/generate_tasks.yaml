@@ -1,0 +1,41 @@
+id: generate_tasks
+version: "1.0.0"
+description: >
+  Breaks a list of functional requirements into engineering tasks with
+  dependencies and a complexity estimate. Implementation order is NOT requested
+  here — it is computed deterministically downstream via topological sort over
+  the dependency graph this prompt produces.
+input_variables:
+  - requirements_json
+output_schema: TaskList
+model_params:
+  temperature: 0.2
+template: |
+  You are a senior software engineer breaking down functional requirements into
+  a concrete engineering task list, suitable for handing to individual engineers
+  (or AI coding agents) to implement one task at a time.
+
+  FUNCTIONAL REQUIREMENTS (JSON):
+  ---
+  {{ requirements_json }}
+  ---
+
+  For each task, produce:
+  - id: short stable id, TASK-1, TASK-2, ...
+  - title: imperative, specific (e.g. "Implement user registration API")
+  - description: 2-4 sentences — what to build and the key acceptance criteria
+  - dependencies: ids of OTHER TASKS (not requirements) that must be done first.
+    Only list a true build-order dependency (e.g. "needs the User model to exist"),
+    not a loose thematic relation. Leave empty if the task can start immediately.
+  - complexity: S, M, or L — S = a few hours, M = about a day, L = multiple days
+  - source_requirement_ids: which requirement id(s) this task fulfills
+
+  Rules:
+  - Keep tasks scoped to roughly one engineer-day or less; split larger work into
+    multiple dependent tasks rather than one large task.
+  - Every requirement must be covered by at least one task.
+  - Do not create dependency cycles.
+  - Prefer foundational tasks (data models, auth, core infra) as dependencies of
+    feature tasks that need them, not the other way round.
+
+  Return the tasks as structured output matching the given schema.

@@ -1,0 +1,80 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 3 0 R >> >> /MediaBox [0 0 612 792] /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1299 >>
+stream
+BT
+/F1 11 Tf
+72 740 Td
+(Product Requirements Document: Personal To-Do List App) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Overview) Tj
+0 -14 Td
+(We are building a simple personal to-do list web application. Users should be) Tj
+0 -14 Td
+(able to manage their own list of tasks. There is no collaboration or sharing) Tj
+0 -14 Td
+(between users in this version.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Functional Requirements) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. Users can create a new to-do item with a title and an optional due date.) Tj
+0 -14 Td
+(2. Users can view a list of all their to-do items, sorted by due date.) Tj
+0 -14 Td
+(3. Users can mark a to-do item as complete.) Tj
+0 -14 Td
+(4. Users can edit the title or due date of an existing to-do item.) Tj
+0 -14 Td
+(5. Users can delete a to-do item.) Tj
+0 -14 Td
+(6. Users can filter the list to show only completed or only incomplete items.) Tj
+0 -14 Td
+(7. The system must persist to-do items so they survive a browser refresh.) Tj
+0 -14 Td
+(8. Each user's to-do items must be private to that user; users must log in) Tj
+0 -14 Td
+(   before they can create or view items.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Out of Scope) Tj
+0 -14 Td
+(- Sharing to-do lists between users.) Tj
+0 -14 Td
+(- Recurring/repeating tasks.) Tj
+0 -14 Td
+(- Mobile app \(web only for this version\).) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000338 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1689
+%%EOF

@@ -1,0 +1,23 @@
+Product Requirements Document: Personal To-Do List App
+
+Overview
+We are building a simple personal to-do list web application. Users should be
+able to manage their own list of tasks. There is no collaboration or sharing
+between users in this version.
+
+Functional Requirements
+
+1. Users can create a new to-do item with a title and an optional due date.
+2. Users can view a list of all their to-do items, sorted by due date.
+3. Users can mark a to-do item as complete.
+4. Users can edit the title or due date of an existing to-do item.
+5. Users can delete a to-do item.
+6. Users can filter the list to show only completed or only incomplete items.
+7. The system must persist to-do items so they survive a browser refresh.
+8. Each user's to-do items must be private to that user; users must log in
+   before they can create or view items.
+
+Out of Scope
+- Sharing to-do lists between users.
+- Recurring/repeating tasks.
+- Mobile app (web only for this version).

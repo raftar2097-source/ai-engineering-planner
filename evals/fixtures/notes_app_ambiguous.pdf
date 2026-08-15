@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 3 0 R >> >> /MediaBox [0 0 612 792] /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 678 >>
+stream
+BT
+/F1 11 Tf
+72 740 Td
+(Product Requirements Document: Quick Notes) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Overview) Tj
+0 -14 Td
+(Users want a fast way to jot down notes. Keep it simple.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Functional Requirements) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. Users can write a note and save it.) Tj
+0 -14 Td
+(2. Users can see their notes later.) Tj
+0 -14 Td
+(3. Notes should feel fast and lightweight.) Tj
+0 -14 Td
+(4. It should be easy to find an old note.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Notes) Tj
+0 -14 Td
+(This is an early-stage PRD; a lot of details \(auth, storage, search) Tj
+0 -14 Td
+(implementation, formatting\) are intentionally left for engineering to propose.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000338 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1067
+%%EOF

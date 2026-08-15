@@ -1,0 +1,92 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 3 0 R >> >> /MediaBox [0 0 612 792] /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1785 >>
+stream
+BT
+/F1 11 Tf
+72 740 Td
+(Product Requirements Document: E-Commerce Checkout) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Overview) Tj
+0 -14 Td
+(We are adding a checkout flow to an existing e-commerce catalog application.) Tj
+0 -14 Td
+(Users can already browse products and add them to a cart \(out of scope, already) Tj
+0 -14 Td
+(built\). This PRD covers checkout: turning a cart into a paid order.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Functional Requirements) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. Users must be authenticated to check out; anonymous carts must prompt login) Tj
+0 -14 Td
+(   or signup before proceeding to payment.) Tj
+0 -14 Td
+(2. The system must calculate order totals from the cart, including tax based on) Tj
+0 -14 Td
+(   the user's shipping address.) Tj
+0 -14 Td
+(3. Users can enter and save a shipping address during checkout.) Tj
+0 -14 Td
+(4. Users can pay by credit card via a third-party payment processor \(e.g. Stripe\).) Tj
+0 -14 Td
+(5. The system must not store raw credit card numbers.) Tj
+0 -14 Td
+(6. On successful payment, the system must create an order record and clear the) Tj
+0 -14 Td
+(   user's cart.) Tj
+0 -14 Td
+(7. On failed payment, the user must see a clear error and be able to retry) Tj
+0 -14 Td
+(   without losing their cart or entered address.) Tj
+0 -14 Td
+(8. Users receive an order confirmation email after a successful purchase.) Tj
+0 -14 Td
+(9. The system must prevent double-charging if a user double-clicks "Pay" or) Tj
+0 -14 Td
+(   retries a network timeout.) Tj
+0 -14 Td
+(10. Admins can view a list of all orders with their status \(pending, paid, failed\).) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Out of Scope) Tj
+0 -14 Td
+(- Refunds and cancellations.) Tj
+0 -14 Td
+(- Multiple payment methods beyond credit card.) Tj
+0 -14 Td
+(- International currency conversion.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000338 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2175
+%%EOF

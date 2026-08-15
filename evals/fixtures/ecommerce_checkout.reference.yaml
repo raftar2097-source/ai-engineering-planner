@@ -1,0 +1,21 @@
+name: ecommerce_checkout
+difficulty: medium
+notes: >
+  Has real dependency structure (auth -> address -> payment -> order -> email)
+  and a non-obvious requirement (idempotency on double-charge, requirement 9)
+  that's easy for a model to drop. Good test of dependency plausibility.
+expected_requirements:
+  - Require authentication before checkout
+  - Calculate order totals including tax by shipping address
+  - Enter and save shipping address
+  - Pay by credit card via third-party processor
+  - Never store raw credit card numbers
+  - Create order and clear cart on successful payment
+  - Show clear error and allow retry on failed payment without losing cart/address
+  - Send order confirmation email after purchase
+  - Prevent double-charging on double-click or retry
+  - Admin can view all orders with status
+expected_task_themes:
+  - Payment/order tasks should depend on an auth task
+  - Order creation should depend on payment succeeding
+  - Idempotency/double-charge prevention should appear as its own concern, not be silently folded into "process payment" without mention

@@ -1,0 +1,28 @@
+Product Requirements Document: User Account Service
+
+Overview
+We are building the account management service for a new SaaS product. This
+covers account creation, login, and basic profile management. Downstream
+services (billing, notifications) will depend on this being in place first.
+
+Functional Requirements
+
+1. New users can register an account with an email address and password.
+2. The system must verify the email address is not already registered before
+   creating an account.
+3. Passwords must be stored securely (hashed, never in plaintext).
+4. After registering, users receive a welcome email confirming their account.
+5. Registered users can log in with their email and password to receive an
+   authenticated session (e.g. a JWT).
+6. Users can log out, invalidating their current session.
+7. Users can view and update their own profile information (display name,
+   email).
+8. Users can request a password reset via email if they forget their password.
+9. The system must rate-limit login attempts per account to prevent brute-force
+   password guessing.
+10. Admins can view a list of all registered user accounts.
+
+Out of Scope
+- Social login (Google/GitHub OAuth) — planned for a later phase.
+- Multi-factor authentication.
+- Billing/subscription management (separate service, depends on this one).

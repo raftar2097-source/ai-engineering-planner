@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Engineering Planner</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #12151c;
+    --panel-2: #171b24;
+    --border: #262b36;
+    --text: #e6e8ec;
+    --text-dim: #9aa2b1;
+    --accent: #6ea8fe;
+    --accent-dim: #2c3e5c;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --s: #4ade80;
+    --m: #fbbf24;
+    --l: #f87171;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 40px 20px 80px; }
+  header { margin-bottom: 28px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: var(--text-dim); font-size: 14px; }
+
+  .dropzone {
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    background: var(--panel);
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .dropzone.drag { border-color: var(--accent); background: var(--panel-2); }
+  .dropzone p { margin: 6px 0; color: var(--text-dim); font-size: 14px; }
+  .dropzone .filename { color: var(--text); font-weight: 500; }
+  input[type=file] { display: none; }
+
+  .controls { display: flex; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+  button {
+    background: var(--accent);
+    color: #0b0d12;
+    border: none;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.secondary {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+
+  .status { font-size: 13px; color: var(--text-dim); margin-top: 10px; min-height: 18px; }
+  .status.err { color: #f87171; }
+
+  section.results { margin-top: 32px; display: none; }
+  section.results.show { display: block; }
+
+  .meta-row {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  .chip {
+    font-size: 12px; color: var(--text-dim); background: var(--panel);
+    border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px;
+  }
+  .chip.cache-hit { color: var(--ok); border-color: var(--ok); }
+
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-dim); margin: 28px 0 12px; }
+
+  .req-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .req-item {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 14px; font-size: 14px; display: flex; gap: 10px; align-items: baseline;
+  }
+  .req-id { color: var(--accent); font-family: ui-monospace, monospace; font-size: 12px; flex-shrink: 0; }
+  .req-cat {
+    font-size: 11px; color: var(--text-dim); background: var(--panel-2);
+    border-radius: 4px; padding: 1px 6px; flex-shrink: 0;
+  }
+
+  .warnings { background: #2a2410; border: 1px solid var(--warn); border-radius: 8px; padding: 12px 14px; margin-bottom: 20px; font-size: 13px; }
+  .warnings div { margin: 3px 0; }
+
+  .task-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; margin-bottom: 12px;
+  }
+  .task-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+  .task-order {
+    font-family: ui-monospace, monospace; font-size: 12px; color: var(--text-dim);
+    background: var(--panel-2); border-radius: 6px; padding: 2px 8px;
+  }
+  .task-title { font-size: 15px; font-weight: 600; flex: 1; min-width: 200px; }
+  .complexity {
+    font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 8px; color: #0b0d12;
+  }
+  .complexity.S { background: var(--s); }
+  .complexity.M { background: var(--m); }
+  .complexity.L { background: var(--l); }
+  .task-desc { font-size: 13.5px; color: var(--text-dim); line-height: 1.5; margin: 8px 0; }
+  .deps { font-size: 12px; color: var(--text-dim); margin: 8px 0; }
+  .dep-tag {
+    font-family: ui-monospace, monospace; background: var(--panel-2); border-radius: 4px;
+    padding: 1px 6px; margin-right: 4px;
+  }
+
+  .prompt-toggle {
+    font-size: 12.5px; color: var(--accent); cursor: pointer; user-select: none; margin-top: 8px;
+    display: inline-block;
+  }
+  .prompt-box {
+    display: none; margin-top: 8px; background: #0d1420; border: 1px solid var(--accent-dim);
+    border-radius: 8px; padding: 12px; font-family: ui-monospace, monospace; font-size: 12.5px;
+    white-space: pre-wrap; line-height: 1.5; position: relative;
+  }
+  .prompt-box.show { display: block; }
+  .copy-btn {
+    position: absolute; top: 8px; right: 8px; font-size: 11px; padding: 4px 8px;
+    background: var(--panel-2); color: var(--text-dim); border: 1px solid var(--border);
+  }
+
+  .llm-call-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 18px; margin-bottom: 10px;
+  }
+  .llm-call-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .llm-call-stage { font-family: ui-monospace, monospace; font-size: 13px; font-weight: 600; flex: 1; }
+  .token-badge {
+    font-size: 11px; color: var(--text-dim); background: var(--panel-2);
+    border-radius: 6px; padding: 2px 8px; font-family: ui-monospace, monospace;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>AI Engineering Planner</h1>
+    <div class="subtitle">Upload a PRD (PDF) to get a structured engineering implementation plan.</div>
+  </header>
+
+  <div class="dropzone" id="dropzone">
+    <p><span class="filename" id="filenameLabel">Drop a PDF here, or click to choose a file</span></p>
+    <p>Only .pdf files are accepted</p>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" />
+  </div>
+
+  <div class="controls">
+    <button id="generateBtn" disabled>Generate Plan</button>
+    <button class="secondary" id="resetBtn">Reset</button>
+  </div>
+  <div class="status" id="status"></div>
+
+  <section class="results" id="results">
+    <div class="meta-row" id="metaRow"></div>
+    <div id="warningsBox"></div>
+
+    <h2>Functional Requirements</h2>
+    <ul class="req-list" id="reqList"></ul>
+
+    <h2>Engineering Tasks (implementation order)</h2>
+    <div id="taskList"></div>
+
+    <h2>LLM Calls (prompts &amp; token usage)</h2>
+    <div id="llmCallList"></div>
+  </section>
+</div>
+
+<script>
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+const filenameLabel = document.getElementById('filenameLabel');
+const generateBtn = document.getElementById('generateBtn');
+const resetBtn = document.getElementById('resetBtn');
+const statusEl = document.getElementById('status');
+const results = document.getElementById('results');
+const metaRow = document.getElementById('metaRow');
+const warningsBox = document.getElementById('warningsBox');
+const reqList = document.getElementById('reqList');
+const taskList = document.getElementById('taskList');
+const llmCallList = document.getElementById('llmCallList');
+
+let selectedFile = null;
+
+dropzone.addEventListener('click', () => fileInput.click());
+dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropzone.classList.remove('drag');
+  if (e.dataTransfer.files.length) setFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', () => {
+  if (fileInput.files.length) setFile(fileInput.files[0]);
+});
+
+function setFile(file) {
+  selectedFile = file;
+  filenameLabel.textContent = file.name;
+  generateBtn.disabled = false;
+  statusEl.textContent = '';
+  statusEl.className = 'status';
+}
+
+resetBtn.addEventListener('click', () => {
+  selectedFile = null;
+  fileInput.value = '';
+  filenameLabel.textContent = 'Drop a PDF here, or click to choose a file';
+  generateBtn.disabled = true;
+  statusEl.textContent = '';
+  statusEl.className = 'status';
+  results.classList.remove('show');
+});
+
+generateBtn.addEventListener('click', async () => {
+  if (!selectedFile) return;
+  generateBtn.disabled = true;
+  statusEl.className = 'status';
+  statusEl.textContent = 'Generating plan… this calls a real LLM and can take a few seconds.';
+  results.classList.remove('show');
+
+  const formData = new FormData();
+  formData.append('file', selectedFile);
+
+  try {
+    const resp = await fetch('/plan', { method: 'POST', body: formData });
+    const data = await resp.json();
+    if (!resp.ok) {
+      throw new Error(data.detail || `HTTP ${resp.status}`);
+    }
+    renderPlan(data);
+    statusEl.textContent = '';
+  } catch (err) {
+    statusEl.className = 'status err';
+    statusEl.textContent = 'Error: ' + err.message;
+  } finally {
+    generateBtn.disabled = false;
+  }
+});
+
+function renderPlan(plan) {
+  metaRow.innerHTML = '';
+  const totalIn = (plan.llm_calls || []).reduce((sum, c) => sum + (c.input_tokens || 0), 0);
+  const totalOut = (plan.llm_calls || []).reduce((sum, c) => sum + (c.output_tokens || 0), 0);
+  const chips = [
+    `model: ${plan.metadata.model}`,
+    `requirements: ${plan.requirements.length}`,
+    `tasks: ${plan.tasks.length}`,
+    `tokens: ${totalIn} in / ${totalOut} out`,
+  ];
+  chips.forEach(text => {
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.textContent = text;
+    metaRow.appendChild(chip);
+  });
+  const cacheChip = document.createElement('span');
+  cacheChip.className = 'chip' + (plan.metadata.cache_hit ? ' cache-hit' : '');
+  cacheChip.textContent = plan.metadata.cache_hit ? 'served from cache' : 'freshly generated';
+  metaRow.appendChild(cacheChip);
+
+  warningsBox.innerHTML = '';
+  if (plan.warnings && plan.warnings.length) {
+    const box = document.createElement('div');
+    box.className = 'warnings';
+    box.innerHTML = '<strong>Warnings</strong>';
+    plan.warnings.forEach(w => {
+      const line = document.createElement('div');
+      line.textContent = `[${w.code}] ${w.message}`;
+      box.appendChild(line);
+    });
+    warningsBox.appendChild(box);
+  }
+
+  reqList.innerHTML = '';
+  plan.requirements.forEach(r => {
+    const li = document.createElement('li');
+    li.className = 'req-item';
+    li.innerHTML = `<span class="req-id">${r.id}</span><span class="req-cat">${r.category}</span><span>${escapeHtml(r.text)}</span>`;
+    reqList.appendChild(li);
+  });
+
+  taskList.innerHTML = '';
+  plan.tasks.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'task-card';
+
+    const depsHtml = t.dependencies.length
+      ? t.dependencies.map(d => `<span class="dep-tag">${d}</span>`).join('')
+      : '<span style="color:var(--text-dim)">none</span>';
+
+    let promptHtml = '';
+    if (t.agent_prompt) {
+      // No whitespace/newlines between the tags below — .prompt-box uses
+      // white-space:pre-wrap, so template-literal indentation would otherwise
+      // render as a leading blank line in the displayed prompt.
+      const boxId = `prompt-${t.id}`;
+      promptHtml = `<div class="prompt-toggle" data-label="AI coding agent prompt" onclick="togglePrompt('${boxId}')">▸ Show AI coding agent prompt</div><div class="prompt-box" id="${boxId}"><button class="copy-btn" onclick="copyPrompt('${boxId}', event)">Copy</button>${escapeHtml(t.agent_prompt)}</div>`;
+    }
+
+    card.innerHTML = `
+      <div class="task-head">
+        <span class="task-order">#${t.order}</span>
+        <span class="task-title">${escapeHtml(t.title)}</span>
+        <span class="complexity ${t.complexity}">${t.complexity}</span>
+      </div>
+      <div class="task-desc">${escapeHtml(t.description)}</div>
+      <div class="deps"><strong style="color:var(--text-dim)">depends on:</strong> ${depsHtml}</div>
+      ${promptHtml}
+    `;
+    taskList.appendChild(card);
+  });
+
+  llmCallList.innerHTML = '';
+  (plan.llm_calls || []).forEach((c, idx) => {
+    const card = document.createElement('div');
+    card.className = 'llm-call-card';
+    const boxId = `llmcall-${idx}`;
+    const inTok = c.input_tokens != null ? c.input_tokens : '—';
+    const outTok = c.output_tokens != null ? c.output_tokens : '—';
+    // Same no-whitespace-between-tags rule as the agent-prompt box above.
+    card.innerHTML = `<div class="llm-call-head"><span class="llm-call-stage">${escapeHtml(c.stage)}</span><span class="token-badge">${inTok} in</span><span class="token-badge">${outTok} out</span></div><div class="prompt-toggle" data-label="rendered prompt" onclick="togglePrompt('${boxId}')">▸ Show rendered prompt</div><div class="prompt-box" id="${boxId}"><button class="copy-btn" onclick="copyPrompt('${boxId}', event)">Copy</button>${escapeHtml(c.prompt)}</div>`;
+    llmCallList.appendChild(card);
+  });
+
+  results.classList.add('show');
+}
+
+function togglePrompt(id) {
+  const box = document.getElementById(id);
+  box.classList.toggle('show');
+  const toggle = box.previousElementSibling;
+  const label = toggle.dataset.label;
+  toggle.textContent = box.classList.contains('show') ? `▾ Hide ${label}` : `▸ Show ${label}`;
+}
+
+function copyPrompt(id, evt) {
+  evt.stopPropagation();
+  const box = document.getElementById(id);
+  const text = box.textContent.replace(/^Copy/, '').trim();
+  navigator.clipboard.writeText(text);
+  const btn = evt.target;
+  const original = btn.textContent;
+  btn.textContent = 'Copied!';
+  setTimeout(() => { btn.textContent = original; }, 1200);
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+</script>
+</body>
+</html>

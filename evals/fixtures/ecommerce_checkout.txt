@@ -1,0 +1,29 @@
+Product Requirements Document: E-Commerce Checkout
+
+Overview
+We are adding a checkout flow to an existing e-commerce catalog application.
+Users can already browse products and add them to a cart (out of scope, already
+built). This PRD covers checkout: turning a cart into a paid order.
+
+Functional Requirements
+
+1. Users must be authenticated to check out; anonymous carts must prompt login
+   or signup before proceeding to payment.
+2. The system must calculate order totals from the cart, including tax based on
+   the user's shipping address.
+3. Users can enter and save a shipping address during checkout.
+4. Users can pay by credit card via a third-party payment processor (e.g. Stripe).
+5. The system must not store raw credit card numbers.
+6. On successful payment, the system must create an order record and clear the
+   user's cart.
+7. On failed payment, the user must see a clear error and be able to retry
+   without losing their cart or entered address.
+8. Users receive an order confirmation email after a successful purchase.
+9. The system must prevent double-charging if a user double-clicks "Pay" or
+   retries a network timeout.
+10. Admins can view a list of all orders with their status (pending, paid, failed).
+
+Out of Scope
+- Refunds and cancellations.
+- Multiple payment methods beyond credit card.
+- International currency conversion.

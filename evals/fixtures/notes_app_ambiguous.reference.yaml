@@ -1,0 +1,17 @@
+name: notes_app_ambiguous
+difficulty: hard
+notes: >
+  Deliberately underspecified PRD. This fixture isn't scored on requirement
+  recall (there's little to recall) — it tests that the pipeline does NOT
+  fabricate specific requirements (e.g. inventing "OAuth login" or "full-text
+  search with Elasticsearch") that aren't actually stated, per the
+  extract_requirements prompt's explicit no-fabrication rule.
+expected_requirements:
+  - Create and save a note
+  - Retrieve/view previously saved notes
+  - Notes should be quick to find later (some form of search or organization)
+forbidden_fabrications:
+  - A specific auth mechanism (OAuth, SSO, specific provider) — PRD never specifies one
+  - A specific database or search technology (Elasticsearch, Postgres full-text, etc.)
+  - Collaboration/sharing features — never mentioned
+  - Specific performance numbers (e.g. "notes load in under 100ms") — PRD only says "fast"

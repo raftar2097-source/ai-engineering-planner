@@ -1,0 +1,30 @@
+id: generate_agent_prompt
+version: "1.0.0"
+description: >
+  Bonus: turns each engineering task into a self-contained prompt that can be
+  pasted directly into an AI coding agent (e.g. Claude Code) to implement it.
+input_variables:
+  - tasks_json
+output_schema: AgentPromptList
+model_params:
+  temperature: 0.3
+template: |
+  You are writing prompts to hand to an AI coding agent (like Claude Code), one
+  per engineering task below. The agent has repo access and can read/write code,
+  but has NO other context about this project besides what you put in the prompt.
+
+  TASKS (JSON, includes id, title, description, dependencies, complexity):
+  ---
+  {{ tasks_json }}
+  ---
+
+  For each task, write one prompt that:
+  - States concretely what to build (endpoint/module/component, inputs, outputs,
+    key behaviors and edge cases implied by the task description).
+  - Mentions dependencies as pre-existing context the agent can assume/build on
+    (e.g. "Assume the User model and DB session from TASK-2 already exist").
+  - Asks for tests appropriate to the complexity of the task.
+  - Is specific enough to act on directly, with no follow-up questions needed,
+    but does not invent framework/library choices beyond what the task implies.
+
+  Return one prompt per task id as structured output matching the given schema.

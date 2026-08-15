@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: planner
+      POSTGRES_USER: planner
+      POSTGRES_PASSWORD: planner
+    volumes:
+      - planner_db_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432" # host 5433 to avoid clashing with a local postgres on 5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U planner -d planner"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env # cp .env.example .env first, fill in LLM_MODEL + provider API key
+    environment:
+      # Overrides anything in .env — always points at the db service above,
+      # so plans are cached in Postgres instead of the container's local disk.
+      DATABASE_URL: postgresql://planner:planner@db:5432/planner
+    ports:
+      - "8000:8000"
+
+volumes:
+  planner_db_data:
